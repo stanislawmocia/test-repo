@@ -7,12 +7,12 @@ from typing import Optional
 def validate_email(email: str) -> bool:
     """Validate an email address.
 
-    BUG: Regex is too permissive!
+    Ensures the email has a user part, an @ symbol, and a domain part.
     """
     if not email:
         return False
-    # BUG: This regex allows invalid emails like "test@" or "@domain.com"
-    pattern = r".+@.+"
+    # Regex requires at least one character before @ and at least one character (with a dot) after @
+    pattern = r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$"
     return bool(re.match(pattern, email))
 
 
