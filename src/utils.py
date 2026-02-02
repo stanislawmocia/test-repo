@@ -4,32 +4,24 @@ from typing import Any
 
 
 def find_max(items: list[Any]) -> Any:
-    """Find the maximum value in a list.
-
-    BUG: Off-by-one error - skips the first element!
-    """
+    """Find the maximum value in a list."""
     if not items:
         return None
 
-    # BUG: Should start from items[0], not items[1]
-    max_val = items[1] if len(items) > 1 else items[0]
-    for i in range(2, len(items)):
+    max_val = items[0]
+    for i in range(1, len(items)):
         if items[i] > max_val:
             max_val = items[i]
     return max_val
 
 
 def find_min(items: list[Any]) -> Any:
-    """Find the minimum value in a list.
-
-    BUG: Off-by-one error - skips the first element!
-    """
+    """Find the minimum value in a list."""
     if not items:
         return None
 
-    # BUG: Should start from items[0], not items[1]
-    min_val = items[1] if len(items) > 1 else items[0]
-    for i in range(2, len(items)):
+    min_val = items[0]
+    for i in range(1, len(items)):
         if items[i] < min_val:
             min_val = items[i]
     return min_val
