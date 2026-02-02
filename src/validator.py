@@ -82,9 +82,14 @@ def validate_age(age: int) -> tuple[bool, Optional[str]]:
 def sanitize_input(text: str) -> str:
     """Sanitize user input to prevent XSS.
 
-    BUG: Incomplete HTML entity encoding!
+    Encodes <, >, ", and ' to their HTML entity equivalents.
     """
     if not text:
         return ""
-    # BUG: Missing many dangerous characters like ', ", etc.
-    return text.replace("<", "&lt;").replace(">", "&gt;")
+    return (
+        text.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+        .replace("'", "&#39;")
+    )
