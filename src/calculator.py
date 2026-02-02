@@ -60,7 +60,8 @@ def average(numbers: list[Number]) -> float:
 
     BUG: No check for empty list!
     """
-    # BUG: Should check if list is empty
+    if not numbers:
+        raise ValueError("Cannot calculate average of empty list")
     return sum(numbers) / len(numbers)
 
 
